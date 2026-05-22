@@ -1,48 +1,60 @@
 import 'package:flutter/material.dart';
 
+/// Utility / semantic colors used across the app.
 class AppColors {
   AppColors._();
 
-  static const Color k600 = Color(0xFFE8E8E8);
-  static const Color k700 = Color(0xFFB5B5B5);
-  static const Color k800 = Color(0xFF8C8C8C);
-  static const Color k900 = Color(0xFF6B6B6B);
-
-  static const Color blue = Color(0xFF3B82F6);
-  static const Color purple = Color(0xFF8B5CF6);
-  static const Color orange = Color(0xFFF97316);
-  static const Color gray400 = Color(0xFF9CA3AF);
-  static const Color darkDivider = Color(0xFF3F3F3F);
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
+  static const Color transparent = Colors.transparent;
+
+  /// Dividers, borders
+  static const Color divider = Color(0xFF3F3F46);
+
+  /// App background
+  static const Color background = Color(0xFFF2F2F7);
+
+  /// Semantic — error / success / warning / orange
+  static const Color error = Color(0xFFEF4444);
+  static const Color success = Color(0xFF22C55E);
+  static const Color warning = Color(0xFFF59E0B);
+  static const Color orange = Color(0xFFF97316);
 }
 
-/// Primary brand color — Gold/Amber for money/interest theme
-class BrandGold {
-  static const Color light = Color(0xFFFEF9EC);
-  static const Color lightHover = Color(0xFFFEF3D0);
-  static const Color lightActive = Color(0xFFFDE69A);
+/// Text color scale — use for all text, icon, and foreground elements.
+///
+/// 50  → lightest (near-white, disabled / placeholder)
+/// 900 → darkest  (near-black, primary text)
+class PrimaryText {
+  PrimaryText._();
 
-  static const Color normal = Color(0xFFF59E0B);
-  static const Color normalHover = Color(0xFFD97706);
-  static const Color normalActive = Color(0xFFB45309);
-
-  static const Color dark = Color(0xFF92400E);
-  static const Color darkHover = Color(0xFF78350F);
-  static const Color darkActive = Color(0xFF5C2A09);
-
-  static const Color darker = Color(0xFF451A03);
+  static const Color s50 = Color(0xFFE7E8EA);   // placeholder / disabled
+  static const Color s100 = Color(0xFFB5B7BD);  // hint text
+  static const Color s200 = Color(0xFF91949D);  // secondary text
+  static const Color s300 = Color(0xFF5E6470);  // tertiary text
+  static const Color s400 = Color(0xFF3F4555);  // body text (dark bg)
+  static const Color s500 = Color(0xFF0F172A);  // primary text
+  static const Color s600 = Color(0xFF0E1526);
+  static const Color s700 = Color(0xFF0B101E);
+  static const Color s800 = Color(0xFF080D17);
+  static const Color s900 = Color(0xFF060A12);  // deepest / headings
 }
 
-class CoralRed {
-  static const Color light = Color(0xFFFEE2E2);
-  static const Color lightHover = Color(0xFFFECACA);
-  static const Color lightActive = Color(0xFFFCA5A5);
+/// Brand color scale — purple/indigo brand identity.
+///
+/// 50  → lightest tint (backgrounds, chips, badges)
+/// 900 → darkest shade (hover states, pressed)
+class PrimaryBrand {
+  PrimaryBrand._();
 
-  static const Color normal = Color(0xFFFF4D4D);
-  static const Color normalHover = Color(0xFFEF4444);
-  static const Color normalActive = Color(0xFFDC2626);
-
-  static const Color dark = Color(0xFFB91C1C);
-  static const Color darker = Color(0xFF450A0A);
+  static const Color s50 = Color(0xFFEDEDFC);   // subtle tint bg
+  static const Color s100 = Color(0xFFC8C6F7);  // light chip bg
+  static const Color s200 = Color(0xFFAEAAF3);  // light accent
+  static const Color s300 = Color(0xFF8983EE);
+  static const Color s400 = Color(0xFF726BEA);
+  static const Color s500 = Color(0xFF4F46E5);  // ← primary brand
+  static const Color s600 = Color(0xFF4840D0);  // hover
+  static const Color s700 = Color(0xFF3832A3);  // pressed
+  static const Color s800 = Color(0xFF2B277E);
+  static const Color s900 = Color(0xFF211D60);  // deepest shade
 }
