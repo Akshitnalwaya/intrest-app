@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'dart:math' as math;
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/colors/app_colors.dart';
@@ -11,6 +12,7 @@ import '../widgets/calculation_result_card.dart';
 import '../widgets/calendar_bottom_sheet.dart';
 import '../widgets/compounding_bottom_sheet.dart';
 import '../widgets/duration_unit_bottom_sheet.dart';
+import '../widgets/result_popup_dialog.dart';
 
 enum _TimePeriodMode { duration, dates }
 
@@ -88,16 +90,22 @@ class CalculatorPage extends HookWidget {
       } else {
         // Compound interest: A = P × (1 + r/n)^(n×t), t in years
         final t = months / 12;
-        final a = principal * _pow(1 + (rate / 100) / n, n * t);
+        final a = principal * math.pow(1 + (rate / 100) / n, n * t);
         interest = a - principal;
       }
 
-      result.value = CalculationResult(
+      // Show popup with the actual calculated data
+      final resultData = CalculationResult(
         principalAmount: principal,
         interestAmount: double.parse(interest.toStringAsFixed(2)),
         totalAmount: double.parse((principal + interest).toStringAsFixed(2)),
         method: method,
         durationLabel: durationLabel,
+      );
+
+      showDialog(
+        context: context,
+        builder: (_) => ResultPopupDialog(result: resultData),
       );
     }
 
@@ -260,12 +268,7 @@ class CalculatorPage extends HookWidget {
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
-double _pow(double base, double exp) {
-  if (exp == 0) return 1;
-  return base == 0 ? 0 : double.parse(
-    (base * _pow(base, exp - 1)).toStringAsFixed(10),
-  );
-}
+
 
 // ─── small widgets ───────────────────────────────────────────────────────────
 
