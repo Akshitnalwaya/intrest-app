@@ -83,19 +83,21 @@ class MoneyInterestApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        // TODO: Re-enable when Firebase is active
-        // BlocProvider(
-        //   create: (_) => AuthBloc(
-        //     locator<FirebaseAuthService>(),
-        //     locator<GoogleSigninRepository>(),
-        //     locator<UserRepository>(),
-        //     locator<SharedPreferences>(),
-        //   ),
-        // ),
-      ],
-      child: ScreenUtilInit(
+    // TODO: Re-enable MultiBlocProvider when Firebase is active
+    // return MultiBlocProvider(
+    //   providers: [
+    //     BlocProvider(
+    //       create: (_) => AuthBloc(
+    //         locator<FirebaseAuthService>(),
+    //         locator<GoogleSigninRepository>(),
+    //         locator<UserRepository>(),
+    //         locator<SharedPreferences>(),
+    //       ),
+    //     ),
+    //   ],
+    //   child: ...
+    // );
+    return ScreenUtilInit(
         designSize: const Size(375, 812),
         minTextAdapt: true,
         splitScreenMode: true,
@@ -109,7 +111,6 @@ class MoneyInterestApp extends StatelessWidget {
             ),
           );
         },
-      ),
-    );
+      );
   }
 }

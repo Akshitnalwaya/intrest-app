@@ -56,59 +56,74 @@ class _DurationUnitBottomSheet extends HookWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             // Drag handle
-            Padding(
-              padding: const EdgeInsets.only(top: 12, bottom: 4),
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE0E0E0),
-                  borderRadius: BorderRadius.circular(2),
-                ),
+            Container(
+              width: 40,
+              height: 4,
+              margin: const EdgeInsets.only(top: 12, bottom: 20),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE0E0E0),
+                borderRadius: BorderRadius.circular(2),
               ),
             ),
-          ...DurationUnit.values.map((unit) {
-            final isSelected = selected.value == unit;
-            return Column(
-              children: [
-                InkWell(
-                  onTap: () {
-                    selected.value = unit;
-                    onSelected(unit);
-                    Navigator.of(context).pop();
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 18,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          unit.label,
-                          style: AppTextStyles.bodyLarge.copyWith(
-                            color: isSelected
-                                ? PrimaryBrand.s500
-                                : const Color(0xFF555555),
-                            fontWeight: isSelected
-                                ? FontWeight.w600
-                                : FontWeight.w400,
-                          ),
-                        ),
-                        _RadioCircle(selected: isSelected),
-                      ],
-                    ),
-                  ),
-                ),
-                if (unit != DurationUnit.values.last)
-                  const Divider(height: 1, indent: 20, endIndent: 20),
-              ],
-            );
-          }),
-            const SizedBox(height: 8),
+            // Options — gap-based, no dividers
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              child: Column(
+                children: DurationUnit.values.map((unit) {
+                  final isSelected = selected.value == unit;
+                  final isLast = unit == DurationUnit.values.last;
+                  return Column(
+                    children: [
+                      _OptionRow(
+                        label: unit.label,
+                        isSelected: isSelected,
+                        onTap: () {
+                          selected.value = unit;
+                          onSelected(unit);
+                          Navigator.of(context).pop();
+                        },
+                      ),
+                      if (!isLast) const SizedBox(height: 16),
+                    ],
+                  );
+                }).toList(),
+              ),
+            ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _OptionRow extends StatelessWidget {
+  const _OptionRow({
+    required this.label,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            label,
+            style: AppTextStyles.bodyLarge.copyWith(
+              color: isSelected ? PrimaryBrand.s500 : PrimaryText.s500,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+            ),
+          ),
+          _RadioCircle(selected: isSelected),
+        ],
       ),
     );
   }
@@ -122,8 +137,8 @@ class _RadioCircle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 24,
-      height: 24,
+      width: 22,
+      height: 22,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: selected ? PrimaryBrand.s500 : Colors.transparent,

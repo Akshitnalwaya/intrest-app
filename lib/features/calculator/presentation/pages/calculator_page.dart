@@ -8,6 +8,7 @@ import '../../../../core/theme/dimensions/app_dimensions.dart';
 import '../../../../core/theme/text_styles/app_text_styles.dart';
 import '../../../../core/widgets/app_bar/custom_app_bar.dart';
 import '../widgets/calculation_result_card.dart';
+import '../widgets/calendar_bottom_sheet.dart';
 import '../widgets/compounding_bottom_sheet.dart';
 import '../widgets/duration_unit_bottom_sheet.dart';
 
@@ -31,35 +32,18 @@ class CalculatorPage extends HookWidget {
 
     final dateFmt = DateFormat('dd/MM/yyyy');
 
-    Future<void> pickDate(bool isFrom) async {
-      final initial = isFrom
-          ? (fromDate.value ?? DateTime.now())
-          : (toDate.value ?? DateTime.now());
-
-      final picked = await showDatePicker(
-        context: context,
-        initialDate: initial,
-        firstDate: DateTime(2000),
-        lastDate: DateTime(2100),
-        builder: (ctx, child) => Theme(
-          data: Theme.of(ctx).copyWith(
-            colorScheme: ColorScheme.light(
-              primary: PrimaryBrand.s500,
-              onPrimary: Colors.white,
-              surface: Colors.white,
-            ),
-          ),
-          child: child!,
-        ),
+    void pickDate(bool isFrom) {
+      showCalendarBottomSheet(
+        context,
+        selected: isFrom ? fromDate.value : toDate.value,
+        onSelected: (picked) {
+          if (isFrom) {
+            fromDate.value = picked;
+          } else {
+            toDate.value = picked;
+          }
+        },
       );
-
-      if (picked != null) {
-        if (isFrom) {
-          fromDate.value = picked;
-        } else {
-          toDate.value = picked;
-        }
-      }
     }
 
     void calculate() {
