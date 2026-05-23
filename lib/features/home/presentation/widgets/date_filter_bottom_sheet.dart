@@ -61,14 +61,15 @@ class _DateFilterBottomSheet extends HookWidget {
       child: Container(
         decoration: const BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
         ),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // Drag handle
             Padding(
-              padding: const EdgeInsets.only(top: 12, bottom: 4),
+              padding: const EdgeInsets.symmetric(vertical: 12),
               child: Container(
                 width: 40,
                 height: 4,
@@ -78,47 +79,78 @@ class _DateFilterBottomSheet extends HookWidget {
                 ),
               ),
             ),
-          // Options
-          ...DateFilterOption.values.map((option) {
-            final isSelected = selected.value == option;
-            return Column(
-              children: [
-                InkWell(
-                  onTap: () {
-                    selected.value = option;
-                    onSelected(option);
-                    Navigator.of(context).pop();
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 18,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          option.label,
-                          style: AppTextStyles.bodyLarge.copyWith(
-                            color: isSelected
-                                ? PrimaryBrand.s500
-                                : const Color(0xFF555555),
-                            fontWeight: isSelected
-                                ? FontWeight.w600
-                                : FontWeight.w400,
+            // Options
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFFF0F0F0)),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: DateFilterOption.values.map((option) {
+                  final isSelected = selected.value == option;
+                  final isLast = option == DateFilterOption.values.last;
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          selected.value = option;
+                          onSelected(option);
+                          Navigator.of(context).pop();
+                        },
+                        borderRadius: BorderRadius.only(
+                          topLeft: option == DateFilterOption.values.first
+                              ? const Radius.circular(16)
+                              : Radius.zero,
+                          topRight: option == DateFilterOption.values.first
+                              ? const Radius.circular(16)
+                              : Radius.zero,
+                          bottomLeft: isLast
+                              ? const Radius.circular(16)
+                              : Radius.zero,
+                          bottomRight: isLast
+                              ? const Radius.circular(16)
+                              : Radius.zero,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 16,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                option.label,
+                                style: AppTextStyles.bodyLarge.copyWith(
+                                  color: isSelected
+                                      ? PrimaryBrand.s500
+                                      : const Color(0xFF6B7280),
+                                  fontWeight: isSelected
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                ),
+                              ),
+                              _RadioCircle(selected: isSelected),
+                            ],
                           ),
                         ),
-                        _RadioCircle(selected: isSelected),
-                      ],
-                    ),
-                  ),
-                ),
-                if (option != DateFilterOption.values.last)
-                  const Divider(height: 1, indent: 20, endIndent: 20),
-              ],
-            );
-          }),
-            const SizedBox(height: 8),
+                      ),
+                      if (!isLast)
+                        const Divider(
+                          height: 1,
+                          thickness: 1,
+                          color: Color(0xFFF0F0F0),
+                          indent: 0,
+                          endIndent: 0,
+                        ),
+                    ],
+                  );
+                }).toList(),
+              ),
+            ),
           ],
         ),
       ),
@@ -140,7 +172,7 @@ class _RadioCircle extends StatelessWidget {
         shape: BoxShape.circle,
         color: selected ? PrimaryBrand.s500 : Colors.transparent,
         border: Border.all(
-          color: selected ? PrimaryBrand.s500 : const Color(0xFFCCCCCC),
+          color: selected ? PrimaryBrand.s500 : const Color(0xFFD1D5DB),
           width: 2,
         ),
       ),
