@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/colors/app_colors.dart';
 import '../../../../core/theme/text_styles/app_text_styles.dart';
 import '../widgets/balance_card.dart';
+import '../widgets/date_filter_bottom_sheet.dart';
 import '../widgets/home_header.dart';
 import '../widgets/transaction_item.dart';
 
@@ -43,13 +45,12 @@ class HomePage extends HookWidget {
     final balanceVisible = useState(true);
     final selectedFilter = useState(0);
     final expandedId = useState<String?>(null);
-    final pageController = useMemoized(() => PageController());
-    useEffect(() => pageController.dispose, []);
 
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: ListView(
+          clipBehavior: Clip.none,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           children: [
             const SizedBox(height: 16),
@@ -60,45 +61,20 @@ class HomePage extends HookWidget {
               onMoreTap: () {},
             ),
             const SizedBox(height: 24),
-            // Balance card page view
             SizedBox(
-              height: 210,
-              child: PageView(
-                controller: pageController,
-                children: [
-                  BalanceCard(
-                    netBalance: 60000,
-                    youllGet: 50000,
-                    youllGive: 40000,
-                    isVisible: balanceVisible.value,
-                    onToggleVisibility: () =>
-                        balanceVisible.value = !balanceVisible.value,
-                  ),
-                  BalanceCard(
-                    netBalance: 60000,
-                    youllGet: 50000,
-                    youllGive: 40000,
-                    isVisible: balanceVisible.value,
-                    onToggleVisibility: () =>
-                        balanceVisible.value = !balanceVisible.value,
-                  ),
-                ],
+              width: double.infinity,
+              height: 184,
+              child: BalanceCard(
+                netBalance: 60000,
+                youllGet: 50000,
+                youllGive: 40000,
+                isVisible: balanceVisible.value,
+                onToggleVisibility: () =>
+                    balanceVisible.value = !balanceVisible.value,
               ),
             ),
             const SizedBox(height: 14),
-            Center(
-              child: SmoothPageIndicator(
-                controller: pageController,
-                count: 2,
-                effect: ExpandingDotsEffect(
-                  dotHeight: 8,
-                  dotWidth: 8,
-                  expansionFactor: 2.5,
-                  activeDotColor: PrimaryBrand.s500,
-                  dotColor: Colors.grey.shade300,
-                ),
-              ),
-            ),
+            const _PageDots(count: 2, activeIndex: 0),
             const SizedBox(height: 28),
             // Recent Activity header
             Row(
@@ -111,7 +87,13 @@ class HomePage extends HookWidget {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                Icon(Icons.filter_list, color: PrimaryText.s400, size: 22),
+                GestureDetector(
+                  onTap: () => showDateFilterBottomSheet(
+                    context,
+                    onSelected: (_) {},
+                  ),
+                  child: Icon(Icons.filter_list, color: PrimaryText.s400, size: 22),
+                ),
               ],
             ),
             const SizedBox(height: 16),
@@ -188,6 +170,33 @@ class HomePage extends HookWidget {
   }
 }
 
+class _PageDots extends StatelessWidget {
+  const _PageDots({required this.count, required this.activeIndex});
+
+  final int count;
+  final int activeIndex;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(count, (i) {
+        final isActive = i == activeIndex;
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          width: isActive ? 20 : 8,
+          height: 8,
+          decoration: BoxDecoration(
+            color: isActive ? PrimaryBrand.s500 : Colors.grey.shade300,
+            borderRadius: BorderRadius.circular(4),
+          ),
+        );
+      }),
+    );
+  }
+}
+
 class _HomeBottomNav extends StatelessWidget {
   const _HomeBottomNav({
     required this.selectedIndex,
@@ -220,6 +229,7 @@ class _HomeBottomNav extends StatelessWidget {
               label: 'Calculator',
               isActive: selectedIndex == 1,
               onTap: () => onTap(1),
+              route: AppRoutes.calculator,
             ),
             const SizedBox(width: 56),
             _NavItem(
@@ -233,6 +243,7 @@ class _HomeBottomNav extends StatelessWidget {
               label: 'Settings',
               isActive: selectedIndex == 3,
               onTap: () => onTap(3),
+              route: AppRoutes.settings,
             ),
           ],
         ),
@@ -247,19 +258,21 @@ class _NavItem extends StatelessWidget {
     required this.label,
     required this.isActive,
     required this.onTap,
+    this.route,
   });
 
   final IconData icon;
   final String label;
   final bool isActive;
   final VoidCallback onTap;
+  final String? route;
 
   @override
   Widget build(BuildContext context) {
     final color = isActive ? PrimaryBrand.s500 : PrimaryText.s200;
 
     return GestureDetector(
-      onTap: onTap,
+      onTap: route != null ? () => context.push(route!) : onTap,
       behavior: HitTestBehavior.opaque,
       child: Column(
         mainAxisSize: MainAxisSize.min,

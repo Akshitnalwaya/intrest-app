@@ -3,7 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/firebase/firebase_auth_service.dart';
 import '../../domain/repositories/user_repository.dart';
+import '../../features/calculator/presentation/pages/calculator_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/signin/presentation/pages/sign_in_page.dart';
@@ -51,20 +53,20 @@ Future<String> _getInitialLocation() async {
 }
 
 Future<void> initRouter() async {
-  final initialLocation = await _getInitialLocation();
+  // final initialLocation = await _getInitialLocation();
 
   router = GoRouter(
-    initialLocation: initialLocation,
-    redirect: (context, state) {
-      final path = state.matchedLocation;
-      final isAuth = AuthGuard.isAuthenticated();
+    initialLocation: AppRoutes.home,
+    // redirect: (context, state) {
+    //   final path = state.matchedLocation;
+    //   final isAuth = AuthGuard.isAuthenticated();
 
-      if (!isAuth) {
-        if (path == AppRoutes.auth || path == AppRoutes.onboarding) return null;
-        return AppRoutes.auth;
-      }
-      return null;
-    },
+    //   if (!isAuth) {
+    //     if (path == AppRoutes.auth || path == AppRoutes.onboarding) return null;
+    //     return AppRoutes.auth;
+    //   }
+    //   return null;
+    // },
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
@@ -77,6 +79,14 @@ Future<void> initRouter() async {
       GoRoute(
         path: AppRoutes.home,
         builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.calculator,
+        builder: (context, state) => const CalculatorPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const SettingsPage(),
       ),
       GoRoute(
         path: AppRoutes.profile,

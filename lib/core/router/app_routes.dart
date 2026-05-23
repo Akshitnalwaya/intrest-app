@@ -8,6 +8,12 @@ class AppRoutes {
   // Main
   static const String home = '/home';
 
+  // Calculator
+  static const String calculator = '/calculator';
+
+  // Settings
+  static const String settings = '/settings';
+
   // Profile
   static const String profile = '/profile';
 

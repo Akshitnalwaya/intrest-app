@@ -74,11 +74,14 @@ class TransactionItem extends StatelessWidget {
                 Expanded(
                   child: Row(
                     children: [
-                      Text(
-                        data.personName,
-                        style: AppTextStyles.titleSmall.copyWith(
-                          color: PrimaryText.s500,
-                          fontWeight: FontWeight.w600,
+                      Flexible(
+                        child: Text(
+                          data.personName,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.titleSmall.copyWith(
+                            color: PrimaryText.s500,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),

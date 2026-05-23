@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/constants/assets/asset_constants.dart';
 import '../../../../core/theme/colors/app_colors.dart';
 import '../../../../core/theme/text_styles/app_text_styles.dart';
 
@@ -23,116 +24,177 @@ class BalanceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: PrimaryBrand.s400,
-        borderRadius: BorderRadius.circular(20),
+        color: const Color(0xFF4F46E5), // Primary/primary-500
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: const [
+          BoxShadow(
+            color: Color.fromRGBO(28, 28, 30, 0.1),
+            offset: Offset(0, 10),
+            blurRadius: 20,
+          ),
+          BoxShadow(
+            color: Color.fromRGBO(142, 87, 250, 0.08),
+            offset: Offset(0, 20),
+            blurRadius: 40,
+          ),
+        ],
       ),
-      child: Stack(
-        children: [
-          // Decorative circles
-          Positioned(
-            right: -30,
-            top: -30,
-            child: Container(
-              width: 140,
-              height: 140,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.07),
-              ),
-            ),
-          ),
-          Positioned(
-            right: 55,
-            top: -10,
-            child: Container(
-              width: 90,
-              height: 90,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.06),
-              ),
-            ),
-          ),
-          // Content
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Net Balance',
-                          style: AppTextStyles.bodyMedium.copyWith(
-                            color: Colors.white.withValues(alpha: 0.85),
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: onToggleVisibility,
-                          child: Icon(
-                            isVisible
-                                ? Icons.visibility_off_outlined
-                                : Icons.visibility_outlined,
-                            color: Colors.white,
-                            size: 22,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      isVisible ? _format(netBalance) : '₹ ••••••',
-                      style: AppTextStyles.displaySmall.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Stack(
+          children: [
+            // Decorative blobs based on Figma
+            Positioned(
+              top: -50,
+              right: -20,
+              child: Transform.rotate(
+                angle: -0.5,
+                child: Container(
+                  width: 156,
+                  height: 168,
+                  decoration: BoxDecoration(
+                    color: const Color.fromRGBO(177, 138, 250, 0.15),
+                    borderRadius: BorderRadius.circular(60),
+                  ),
                 ),
               ),
-              // Bottom summary section
-              Container(
-                color: PrimaryBrand.s700,
-                padding: const EdgeInsets.symmetric(
-                  vertical: 18,
-                  horizontal: 20,
+            ),
+            Positioned(
+              bottom: -60,
+              left: -20,
+              child: Transform.rotate(
+                angle: 0.8,
+                child: Container(
+                  width: 180,
+                  height: 150,
+                  decoration: BoxDecoration(
+                    color: const Color.fromRGBO(177, 138, 250, 0.1),
+                    borderRadius: BorderRadius.circular(70),
+                  ),
                 ),
-                child: IntrinsicHeight(
-                  child: Row(
+              ),
+            ),
+            
+            // Content
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Top section — Net Balance
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: _SummaryColumn(
-                          label: "YOU'LL GET",
-                          amount: youllGet,
-                          labelColor: AppColors.success,
-                          isVisible: isVisible,
-                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Net Balance',
+                            style: AppTextStyles.bodyMedium.copyWith(
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: onToggleVisibility,
+                            child: Icon(
+                              isVisible
+                                  ? Icons.visibility_off_outlined
+                                  : Icons.visibility_outlined,
+                              color: Colors.white,
+                              size: 22,
+                            ),
+                          ),
+                        ],
                       ),
-                      VerticalDivider(
-                        color: Colors.white.withValues(alpha: 0.2),
-                        thickness: 1,
-                      ),
-                      Expanded(
-                        child: _SummaryColumn(
-                          label: "YOU'LL GIVE",
-                          amount: youllGive,
-                          labelColor: AppColors.orange,
-                          isVisible: isVisible,
+                      const SizedBox(height: 6),
+                      Text(
+                        isVisible ? _format(netBalance) : '₹ ••••••',
+                        style: AppTextStyles.displaySmall.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
                   ),
                 ),
-              ),
-            ],
-          ),
-        ],
+                
+                const Spacer(),
+
+                // Bottom section — YOU'LL GET / YOU'LL GIVE
+                Container(
+                  height: 81,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF3832A3), // Primary/primary-700
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(24),
+                      topRight: Radius.circular(24),
+                    ),
+                    // Simulating inner shadows from Figma
+                    border: Border(
+                      top: BorderSide(
+                        color: Color.fromRGBO(255, 255, 255, 0.15),
+                        width: 1,
+                      ),
+                    ),
+                  ),
+                  child: Stack(
+                    children: [
+                      // Inner shadow effect (Y: 4, Blur: 8)
+                      Container(
+                        height: 12,
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Color.fromRGBO(0, 0, 0, 0.25),
+                              Colors.transparent,
+                            ],
+                          ),
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(24),
+                            topRight: Radius.circular(24),
+                          ),
+                        ),
+                      ),
+                      
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: _SummaryColumn(
+                                label: "YOU'LL GET",
+                                amount: youllGet,
+                                labelColor: AppColors.success,
+                                isVisible: isVisible,
+                              ),
+                            ),
+                            VerticalDivider(
+                              color: Colors.white.withValues(alpha: 0.2),
+                              thickness: 1,
+                              indent: 16,
+                              endIndent: 16,
+                            ),
+                            Expanded(
+                              child: _SummaryColumn(
+                                label: "YOU'LL GIVE",
+                                amount: youllGive,
+                                labelColor: AppColors.orange,
+                                isVisible: isVisible,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
