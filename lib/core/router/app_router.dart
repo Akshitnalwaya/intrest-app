@@ -9,6 +9,8 @@ import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/signin/presentation/pages/sign_in_page.dart';
+import '../../features/borrower_details/presentation/pages/borrower_detail_page.dart';
+import '../../features/borrower_details/presentation/pages/personal_detail_page.dart';
 import '../../core/constants/shared_pref.dart';
 import '../../core/utils/logger.dart';
 import '../../core/utils/resources/data_state.dart';
@@ -91,6 +93,26 @@ Future<void> initRouter() async {
       GoRoute(
         path: AppRoutes.profile,
         builder: (context, state) => const ProfilePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.borrowerDetails,
+        builder: (context, state) => const BorrowerDetailPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.personalDetail,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return PersonalDetailPage(
+            isGot: extra['isGot'] as bool,
+            personName: extra['personName'] as String,
+            interestRate: extra['interestRate'] as String,
+            amount: extra['amount'] as String,
+            interestAddedText: extra['interestAddedText'] as String,
+            date: extra['date'] as String,
+            principalAmount: extra['principalAmount'] as String,
+            interestAmount: extra['interestAmount'] as String,
+          );
+        },
       ),
     ],
   );
