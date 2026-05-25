@@ -3,10 +3,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/firebase/firebase_auth_service.dart';
 import '../../domain/repositories/user_repository.dart';
+import '../../features/calculator/presentation/pages/calculator_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/signin/presentation/pages/sign_in_page.dart';
+import '../../features/borrower_details/presentation/pages/borrower_detail_page.dart';
+import '../../features/borrower_details/presentation/pages/personal_detail_page.dart';
 import '../../core/constants/shared_pref.dart';
 import '../../core/utils/logger.dart';
 import '../../core/utils/resources/data_state.dart';
@@ -51,20 +55,20 @@ Future<String> _getInitialLocation() async {
 }
 
 Future<void> initRouter() async {
-  final initialLocation = await _getInitialLocation();
+  // final initialLocation = await _getInitialLocation();
 
   router = GoRouter(
-    initialLocation: initialLocation,
-    redirect: (context, state) {
-      final path = state.matchedLocation;
-      final isAuth = AuthGuard.isAuthenticated();
+    initialLocation: AppRoutes.home,
+    // redirect: (context, state) {
+    //   final path = state.matchedLocation;
+    //   final isAuth = AuthGuard.isAuthenticated();
 
-      if (!isAuth) {
-        if (path == AppRoutes.auth || path == AppRoutes.onboarding) return null;
-        return AppRoutes.auth;
-      }
-      return null;
-    },
+    //   if (!isAuth) {
+    //     if (path == AppRoutes.auth || path == AppRoutes.onboarding) return null;
+    //     return AppRoutes.auth;
+    //   }
+    //   return null;
+    // },
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,
@@ -79,8 +83,36 @@ Future<void> initRouter() async {
         builder: (context, state) => const HomePage(),
       ),
       GoRoute(
+        path: AppRoutes.calculator,
+        builder: (context, state) => const CalculatorPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (context, state) => const SettingsPage(),
+      ),
+      GoRoute(
         path: AppRoutes.profile,
         builder: (context, state) => const ProfilePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.borrowerDetails,
+        builder: (context, state) => const BorrowerDetailPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.personalDetail,
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return PersonalDetailPage(
+            isGot: extra['isGot'] as bool,
+            personName: extra['personName'] as String,
+            interestRate: extra['interestRate'] as String,
+            amount: extra['amount'] as String,
+            interestAddedText: extra['interestAddedText'] as String,
+            date: extra['date'] as String,
+            principalAmount: extra['principalAmount'] as String,
+            interestAmount: extra['interestAmount'] as String,
+          );
+        },
       ),
     ],
   );

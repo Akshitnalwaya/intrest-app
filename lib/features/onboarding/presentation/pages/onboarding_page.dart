@@ -31,7 +31,7 @@ class OnboardingPage extends StatelessWidget {
               const SizedBox(height: AppDimensions.paddingM),
               Text(
                 'Your smart companion for tracking interest rates and growing your savings.',
-                style: AppTextStyles.bodyLarge.copyWith(color: AppColors.k700),
+                style: AppTextStyles.bodyLarge.copyWith(color: PrimaryText.s300),
               ),
               const Spacer(),
               SizedBox(

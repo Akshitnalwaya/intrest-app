@@ -44,7 +44,7 @@ class SignInPage extends StatelessWidget {
                 Text(
                   'Track your interest, grow your wealth.',
                   style: AppTextStyles.bodyLarge.copyWith(
-                    color: AppColors.k700,
+                    color: PrimaryText.s300,
                   ),
                 ),
                 const Spacer(),
