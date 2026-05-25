@@ -50,40 +50,90 @@ class _DurationUnitBottomSheet extends HookWidget {
       child: Container(
         decoration: const BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+c          borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
         ),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // Drag handle
-            Container(
-              width: 40,
-              height: 4,
-              margin: const EdgeInsets.only(top: 12, bottom: 20),
-              decoration: BoxDecoration(
-                color: const Color(0xFFE0E0E0),
-                borderRadius: BorderRadius.circular(2),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE0E0E0),
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
             ),
-            // Options — gap-based, no dividers
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            // Options — bordered container with dividers
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFFF0F0F0)),
+              ),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: DurationUnit.values.map((unit) {
                   final isSelected = selected.value == unit;
+                  final isFirst = unit == DurationUnit.values.first;
                   final isLast = unit == DurationUnit.values.last;
                   return Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      _OptionRow(
-                        label: unit.label,
-                        isSelected: isSelected,
+                      InkWell(
                         onTap: () {
                           selected.value = unit;
                           onSelected(unit);
                           Navigator.of(context).pop();
                         },
+                        borderRadius: BorderRadius.only(
+                          topLeft: isFirst
+                              ? const Radius.circular(16)
+                              : Radius.zero,
+                          topRight: isFirst
+                              ? const Radius.circular(16)
+                              : Radius.zero,
+                          bottomLeft: isLast
+                              ? const Radius.circular(16)
+                              : Radius.zero,
+                          bottomRight: isLast
+                              ? const Radius.circular(16)
+                              : Radius.zero,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 16,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                unit.label,
+                                style: AppTextStyles.bodyLarge.copyWith(
+                                  color: isSelected
+                                      ? PrimaryBrand.s500
+                                      : const Color(0xFF6B7280),
+                                  fontWeight: isSelected
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                ),
+                              ),
+                              _RadioCircle(selected: isSelected),
+                            ],
+                          ),
+                        ),
                       ),
-                      if (!isLast) const SizedBox(height: 16),
+                      if (!isLast)
+                        const Divider(
+                          height: 1,
+                          thickness: 1,
+                          color: Color(0xFFF0F0F0),
+                        ),
                     ],
                   );
                 }).toList(),
@@ -91,39 +141,6 @@ class _DurationUnitBottomSheet extends HookWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _OptionRow extends StatelessWidget {
-  const _OptionRow({
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: AppTextStyles.bodyLarge.copyWith(
-              color: isSelected ? PrimaryBrand.s500 : PrimaryText.s500,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-            ),
-          ),
-          _RadioCircle(selected: isSelected),
-        ],
       ),
     );
   }
@@ -137,8 +154,8 @@ class _RadioCircle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 22,
-      height: 22,
+      width: 24,
+      height: 24,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: selected ? PrimaryBrand.s500 : Colors.transparent,
